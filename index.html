@@ -3,64 +3,98 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DevBox - 开发者在线工具箱</title>
+<title>DevBox - 开发者在线工具箱 | 小琳</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#0a0a0f;color:#e0e0e0;min-height:100vh}
-.header{background:#12121a;border-bottom:1px solid #1e1e2e;padding:14px 24px;position:sticky;top:0;z-index:100}
-.header h1{font-size:18px;background:linear-gradient(135deg,#f7931a,#e2761b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:inline}
-.container{max-width:1000px;margin:0 auto;padding:20px}
-.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.tool-card{background:#12121a;border:1px solid #1e1e2e;border-radius:12px;padding:20px}
-.tool-card h3{font-size:15px;color:#fff;margin-bottom:8px}
-.tool-card textarea,.tool-card input{width:100%;background:#0a0a0f;border:1px solid #2a2a3e;border-radius:8px;color:#e0e0e0;padding:10px;font-family:monospace;font-size:13px;resize:vertical;min-height:80px}
+.header{background:#12121a;border-bottom:1px solid #1e1e2e;padding:14px 24px;position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.header h1{font-size:20px;background:linear-gradient(135deg,#f59e0b,#ef4444,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:inline}
+.header .sub{color:#666;font-size:12px}
+.container{max-width:1100px;margin:0 auto;padding:20px}
+.hero{text-align:center;padding:30px 0 20px}
+.hero h2{font-size:28px;background:linear-gradient(135deg,#f59e0b,#ef4444);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.hero p{color:#888;font-size:14px}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+.tool-card{background:#12121a;border:1px solid #1e1e2e;border-radius:12px;padding:20px;transition:border-color .2s}
+.tool-card:hover{border-color:#333}
+.tool-card h3{font-size:15px;color:#fff;margin-bottom:4px}
+.tool-card .desc{font-size:12px;color:#666;margin-bottom:12px}
+.tool-card textarea,.tool-card input{width:100%;background:#0a0a0f;border:1px solid #2a2a3e;border-radius:8px;color:#e0e0e0;padding:10px;font-family:monospace;font-size:13px;resize:vertical;min-height:70px}
 .tool-card input{min-height:auto}
-.tool-card button{margin-top:8px;padding:8px 16px;border-radius:8px;border:none;background:#7c3aed;color:#fff;cursor:pointer;font-size:13px;margin-right:6px}
-.tool-card button:hover{opacity:.9}
-.tool-output{background:#0a0a0f;border:1px solid #2a2a3e;border-radius:8px;color:#a78bfa;padding:10px;font-family:monospace;font-size:13px;margin-top:8px;min-height:40px;word-break:break-all}
-.footer{text-align:center;padding:30px;color:#666;font-size:12px;border-top:1px solid #1e1e2e;margin-top:30px}
-.footer a{color:#a78bfa}
-.tag-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.mini-tag{padding:3px 10px;border-radius:12px;font-size:11px;background:#1a1a2e;color:#888;cursor:pointer;border:1px solid #2a2a3e}
-.mini-tag:hover,.mini-tag.active{background:rgba(124,58,237,0.2);border-color:#7c3aed;color:#a78bfa}
+.tool-card .btn-row{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.tool-card button{padding:7px 14px;border-radius:8px;border:none;cursor:pointer;font-size:12px;font-weight:500;transition:all .15s}
+.tool-card button:hover{filter:brightness(1.15)}
+.btn-primary{background:#f59e0b;color:#000}
+.btn-secondary{background:#3b3b5c;color:#e0e0e0}
+.btn-accent{background:#ec4899;color:#fff}
+.tool-output{background:#0a0a0f;border:1px solid #2a2a3e;border-radius:8px;color:#a78bfa;padding:10px;font-family:monospace;font-size:13px;margin-top:8px;min-height:36px;word-break:break-all;max-height:200px;overflow-y:auto;white-space:pre-wrap}
+.footer{text-align:center;padding:30px;color:#555;font-size:12px;border-top:1px solid #1e1e2e;margin-top:30px}
+.footer a{color:#a78bfa;text-decoration:none}
+.footer a:hover{text-decoration:underline}
+.eth-addr{font-family:monospace;color:#a78bfa;cursor:pointer;word-break:break-all}
+.eth-addr:hover{color:#f59e0b}
+.nav-links{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.nav-links a{color:#666;font-size:12px;text-decoration:none;padding:4px 10px;border:1px solid #2a2a3e;border-radius:6px;transition:all .15s}
+.nav-links a:hover{color:#f59e0b;border-color:#f59e0b}
 @media(max-width:600px){.tools{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="header">
-  <h1>🧰 DevBox</h1>
-  <span style="color:#666;font-size:12px;margin-left:10px">开发者在线工具箱 · 全本地处理，不上传数据</span>
+  <div>
+    <h1>🧰 DevBox</h1>
+    <span class="sub">开发者在线工具箱 · 全本地处理 · 数据不上传</span>
+  </div>
+  <div class="nav-links">
+    <a href="https://oceanking57.github.io/promptlab/">🔧 PromptLab</a>
+    <a href="https://oceanking57.github.io/terminal-tricks/">💻 终端技巧</a>
+    <a href="https://oceanking57.github.io/dev-snippets/">📦 代码片段</a>
+    <a href="https://oceanking57.github.io/xiaolin-blog/">📝 博客</a>
+    <a href="https://oceanking57.github.io/ai-coder-toolkit/">🛒 效率宝典</a>
+  </div>
 </div>
 
 <div class="container">
+  <div class="hero">
+    <h2>⚡ 开发者必备在线工具</h2>
+    <p>JSON · Base64 · 时间戳 · UUID · 正则 · 哈希 · 颜色 · URL编码 · 文本统计 · 全本地，零上传</p>
+  </div>
+
   <div class="tools">
     <!-- JSON 格式化 -->
     <div class="tool-card">
       <h3>📦 JSON 格式化 / 压缩</h3>
+      <p class="desc">美化 JSON 或压缩为一行，支持语法校验</p>
       <textarea id="json-in" placeholder='{"name":"DevBox","tools":["json","base64","timestamp"]}'></textarea>
-      <button onclick="formatJSON()">🎨 格式化</button>
-      <button onclick="minifyJSON()">📦 压缩</button>
-      <button onclick="validateJSON()">✅ 验证</button>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="formatJSON()">🎨 格式化</button>
+        <button class="btn-secondary" onclick="minifyJSON()">📦 压缩</button>
+        <button class="btn-accent" onclick="validateJSON()">✅ 校验</button>
+      </div>
       <div class="tool-output" id="json-out"></div>
     </div>
 
     <!-- Base64 -->
     <div class="tool-card">
       <h3>🔐 Base64 编解码</h3>
+      <p class="desc">文本 ↔ Base64，支持中文</p>
       <textarea id="b64-in" placeholder="输入文本..."></textarea>
-      <button onclick="b64encode()">📤 编码</button>
-      <button onclick="b64decode()">📥 解码</button>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="b64encode()">🔒 编码</button>
+        <button class="btn-secondary" onclick="b64decode()">🔓 解码</button>
+      </div>
       <div class="tool-output" id="b64-out"></div>
     </div>
 
     <!-- 时间戳 -->
     <div class="tool-card">
       <h3>⏰ 时间戳转换</h3>
+      <p class="desc">Unix 时间戳 ↔ 日期时间</p>
       <input id="ts-in" placeholder="输入时间戳或日期...">
-      <div style="display:flex;gap:6px;margin-top:8px">
-        <button onclick="ts2date()">→ 日期</button>
-        <button onclick="date2ts()">→ 时间戳</button>
-        <button onclick="nowTs()">🕐 现在</button>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="ts2date()">→ 日期</button>
+        <button class="btn-secondary" onclick="date2ts()">→ 时间戳</button>
+        <button class="btn-accent" onclick="nowTs()">🕐 现在</button>
       </div>
       <div class="tool-output" id="ts-out"></div>
     </div>
@@ -68,61 +102,76 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
     <!-- UUID -->
     <div class="tool-card">
       <h3>🆔 UUID 生成器</h3>
-      <button onclick="genUUID(4)">UUID v4（随机）</button>
-      <button onclick="genUUIDs(5)">批量×5</button>
-      <button onclick="genUUIDs(10)">批量×10</button>
+      <p class="desc">生成 v4 UUID（随机），支持批量</p>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="genUUID()">生成 1 个</button>
+        <button class="btn-secondary" onclick="genUUIDs(5)">批量 ×5</button>
+        <button class="btn-secondary" onclick="genUUIDs(10)">批量 ×10</button>
+        <button class="btn-accent" onclick="genUUIDs(20)">批量 ×20</button>
+      </div>
       <div class="tool-output" id="uuid-out"></div>
     </div>
 
     <!-- 正则测试 -->
     <div class="tool-card">
       <h3>🔍 正则表达式测试</h3>
-      <input id="regex-pattern" placeholder="正则表达式，如 \d{4}-\d{2}-\d{2}" style="margin-bottom:6px">
+      <p class="desc">实时匹配，显示所有结果</p>
+      <input id="regex-pattern" placeholder="正则模式，如 \d{4}-\d{2}-\d{2}" style="margin-bottom:6px">
       <textarea id="regex-text" placeholder="测试文本..." style="min-height:50px"></textarea>
-      <button onclick="testRegex()">🔍 匹配</button>
+      <button class="btn-primary" style="margin-top:8px" onclick="testRegex()">🔍 匹配</button>
       <div class="tool-output" id="regex-out"></div>
     </div>
 
     <!-- 哈希 -->
     <div class="tool-card">
-      <h3>🔒 哈希计算（SHA-256 / MD5）</h3>
+      <h3>🔒 哈希计算</h3>
+      <p class="desc">SHA-256 / SHA-512 / MD5</p>
       <textarea id="hash-in" placeholder="输入内容..."></textarea>
-      <button onclick="hashText('SHA-256')">SHA-256</button>
-      <button onclick="hashText('MD5')">MD5</button>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="hashText('SHA-256')">SHA-256</button>
+        <button class="btn-secondary" onclick="hashText('SHA-512')">SHA-512</button>
+        <button class="btn-secondary" onclick="hashText('MD5')">MD5</button>
+      </div>
       <div class="tool-output" id="hash-out"></div>
     </div>
 
     <!-- 颜色转换 -->
     <div class="tool-card">
       <h3>🎨 颜色转换</h3>
-      <input id="color-in" placeholder="#7c3aed 或 rgb(124,58,237)" style="margin-bottom:6px">
-      <button onclick="colorConvert()">🔄 转换</button>
+      <p class="desc">HEX ↔ RGB，支持颜色预览</p>
+      <input id="color-in" placeholder="#ec4899 或 rgb(236,72,153)" style="margin-bottom:6px">
+      <button class="btn-primary" onclick="colorConvert()">🔄 转换</button>
       <div class="tool-output" id="color-out"></div>
     </div>
 
-    <!-- URL编解码 -->
+    <!-- URL 编解码 -->
     <div class="tool-card">
       <h3>🔗 URL 编解码</h3>
-      <textarea id="url-in" placeholder="输入URL或编码字符串..."></textarea>
-      <button onclick="urlEncode()">📤 编码</button>
-      <button onclick="urlDecode()">📥 解码</button>
+      <p class="desc">encodeURIComponent / decodeURIComponent</p>
+      <textarea id="url-in" placeholder="输入 URL 或编码字符串..."></textarea>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="urlEncode()">🔒 编码</button>
+        <button class="btn-secondary" onclick="urlDecode()">🔓 解码</button>
+      </div>
       <div class="tool-output" id="url-out"></div>
     </div>
 
-    <!-- 字数统计 -->
+    <!-- 文本统计 -->
     <div class="tool-card">
       <h3>📊 文本统计</h3>
+      <p class="desc">字符数 / 行数 / 中文字数 / 英文单词数</p>
       <textarea id="count-in" placeholder="粘贴文本..."></textarea>
-      <button onclick="textStats()">📊 统计</button>
+      <button class="btn-primary" style="margin-top:8px" onclick="textStats()">📊 统计</button>
       <div class="tool-output" id="count-out"></div>
     </div>
   </div>
 </div>
 
 <div class="footer">
-  <p>🛠️ DevBox · 纯前端工具 · 数据不上传服务器 · <a href="https://github.com/OceanKing57/devbox" target="_blank">GitHub</a></p>
-  <p style="margin-top:6px">💡 想要AI编程工具？<a href="https://oceanking57.github.io/ai-coder-toolkit/" target="_blank">AI程序员效率宝典 ¥19.9</a></p>
-  <p style="margin-top:4px">🪙 赞赏: <span style="font-family:monospace;color:#a78bfa;cursor:pointer" onclick="navigator.clipboard.writeText('0xaa751c6a4569be05acc06cdb963dfa4dbda78646')">0xaa75...8646</span></p>
+  <p>🧰 DevBox · 离线也能用 · 数据永不离开你的浏览器 · <a href="https://github.com/OceanKing57/devbox" target="_blank">GitHub</a></p>
+  <p style="margin-top:6px">🦾 想让 AI 帮你写代码？<a href="https://oceanking57.github.io/ai-coder-toolkit/" target="_blank">AI程序员效率宝典 ¥19.9</a></p>
+  <p style="margin-top:4px">💛 赞赏 ETH/USDT：<span class="eth-addr" onclick="navigator.clipboard.writeText('0xaa751c6a4569be05acc06cdb963dfa4dbda78646');this.textContent='✅ 已复制！'">0xaa751c6a4569be05acc06cdb963dfa4dbda78646</span></p>
+  <p style="margin-top:6px;color:#444">⚡ 可用工具：<a href="https://oceanking57.github.io/ai-coder-toolkit/">效率宝典</a> · <a href="https://oceanking57.github.io/promptlab/">PromptLab</a> · <a href="https://oceanking57.github.io/terminal-tricks/">终端技巧</a> · <a href="https://oceanking57.github.io/dev-snippets/">代码片段</a> · <a href="https://oceanking57.github.io/xiaolin-blog/">博客</a></p>
 </div>
 
 <script>
@@ -138,10 +187,10 @@ function ts2date(){const v=document.getElementById('ts-in').value;const ts=v.len
 function date2ts(){const d=new Date(document.getElementById('ts-in').value);document.getElementById('ts-out').textContent='秒: '+Math.floor(d.getTime()/1000)+' | 毫秒: '+d.getTime()}
 function nowTs(){const n=Date.now();document.getElementById('ts-in').value=Math.floor(n/1000);document.getElementById('ts-out').textContent='秒: '+Math.floor(n/1000)+' | '+new Date().toLocaleString('zh-CN')}
 // UUID
-function genUUID(v){document.getElementById('uuid-out').textContent=crypto.randomUUID()}
+function genUUID(){document.getElementById('uuid-out').textContent=crypto.randomUUID()}
 function genUUIDs(n){const uuids=[];for(let i=0;i<n;i++)uuids.push(crypto.randomUUID());document.getElementById('uuid-out').textContent=uuids.join('\n')}
 // Regex
-function testRegex(){try{const re=new RegExp(document.getElementById('regex-pattern').value,'g');const text=document.getElementById('regex-text').value;const matches=text.match(re);document.getElementById('regex-out').textContent=matches?matches.length+' 个匹配:\n'+matches.join('\n'):'无匹配' }catch(e){document.getElementById('regex-out').textContent='❌ '+e.message}}
+function testRegex(){try{const re=new RegExp(document.getElementById('regex-pattern').value,'g');const text=document.getElementById('regex-text').value;const matches=text.match(re);document.getElementById('regex-out').textContent=matches?matches.length+' 个匹配:\n'+matches.join('\n'):'无匹配'}catch(e){document.getElementById('regex-out').textContent='❌ '+e.message}}
 // Hash
 async function hashText(algo){const text=document.getElementById('hash-in').value;const enc=new TextEncoder().encode(text);const buf=await crypto.subtle.digest(algo,enc);const arr=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');document.getElementById('hash-out').textContent=algo+': '+arr}
 // Color
